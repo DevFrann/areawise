@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">AreaWise</title><desc id="desc">Explore your destination with confidence. Marca sobre una ilustración abstracta de un mapa.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102c36"/><stop offset="1" stop-color="#0a605a"/></linearGradient><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)"><path d="M48 0H0V48" fill="none" stroke="#a8d7ce" stroke-opacity=".12"/></pattern></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/><rect width="1200" height="320" rx="24" fill="url(#grid)"/>
+<g fill="none" stroke="#8ad2bf" stroke-width="2" opacity=".4"><path d="M800-30 820 80 730 155 790 250 760 340M940-30 900 115 990 200 960 340M650 40 1220 100M650 240 1220 150M660 310 1200 260"/></g>
+<circle cx="922" cy="158" r="94" fill="#b9ec98" fill-opacity=".08" stroke="#b9ec98" stroke-dasharray="6 7"/>
+<path d="M922 100c-23 0-41 18-41 41 0 31 41 66 41 66s41-35 41-66c0-23-18-41-41-41Z" fill="#c6f49b"/><circle cx="922" cy="141" r="14" fill="#17463f"/>
+<text x="72" y="132" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#fff">AreaWise<tspan fill="#c6f49b">.</tspan></text>
+<text x="76" y="184" font-family="Arial, sans-serif" font-size="25" fill="#e2f1ed">Explore your destination with confidence.</text>
+<text x="76" y="244" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" fill="#b8dbd2">MAPS · EVIDENCE · CONTEXT</text>
+</svg>
