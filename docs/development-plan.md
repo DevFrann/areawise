@@ -1,0 +1,57 @@
+# Plan de entregas · 9–15 de diciembre de 2026
+
+Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
+
+## Miércoles 9 · Presentación y base
+
+1. `docs: introduce AreaWise and its traveler-first vision` — README visual e identidad.
+2. `docs: document architecture, evidence policy and delivery plan` — arquitectura, fuentes, metodología, privacidad y roadmap.
+3. `chore: scaffold Next.js with strict TypeScript and Tailwind` — base ejecutable y herramientas.
+
+## Jueves 10 · Dominio y procedencia
+
+4. `feat(domain): define cities, zones and evidence schemas`
+5. `feat(data): import official Milan NIL boundaries with provenance`
+6. `feat(data): add reviewed institutional evidence and sources`
+7. `feat(scoring): centralize levels and abstain without sufficient evidence`
+
+## Viernes 11 · Experiencia e idiomas
+
+8. `feat(i18n): add English and Spanish routes and messages`
+9. `feat(home): add city search and destination discovery`
+10. `feat(explorer): add neighborhood search and evidence panels`
+
+## Sábado 12 · Mapa
+
+11. `feat(map): render official zones with MapLibre and OSM`
+12. `feat(map): add selection, accessible legend and risk filters`
+13. `feat(map): support circle drawing and radius adjustment`
+14. `feat(map): support polygon editing and clearing selections`
+
+## Domingo 13 · Análisis
+
+15. `feat(analysis): validate geometry and enforce complexity limits`
+16. `feat(analysis): intersect areas and separate contextual evidence`
+17. `feat(analysis): show per-zone results and coverage limitations`
+18. `feat(mobile): add an expandable explorer bottom panel`
+
+## Lunes 14 · Contenido y calidad
+
+19. `feat(content): add indexable neighborhood and travel guides`
+20. `feat(seo): add metadata, alternate routes and sitemap`
+21. `test: cover geometry validation, missing data and intersections`
+22. `test: cover bilingual desktop and mobile user journeys`
+
+## Martes 15 · Preparación de publicación
+
+23. `chore: add data validation and continuous integration`
+24. `docs: document privacy, deployment and verification results`
+25. `docs: update README with the delivered MVP and its limitations`
+
+## Reglas prácticas
+
+- Cada commit debe representar un cambio real, comprensible y revisable. Si hay dependencias estrechas, ajustar el orden o agruparlas.
+- Evitar `git add .` hasta revisar qué archivos corresponden a la entrega del día.
+- Comprobar el árbol preparado con `git diff --cached` y ejecutar las verificaciones relevantes antes del push.
+- El código local adelantado no equivale a una funcionalidad ya publicada en GitHub. Mantener el README de cada entrega fiel al estado de ese commit.
+- No fragmentar un cambio en commits vacíos, no alterar fechas y no publicar puntuaciones o datos de ejemplo como reales.

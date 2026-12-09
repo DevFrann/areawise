@@ -1,0 +1,29 @@
+# Metodología de seguridad · versión inicial
+
+AreaWise distingue evidencia, riesgo y confianza. Una fuente fiable puede describir un solo hecho; eso no demuestra la frecuencia de ese hecho ni el riesgo de un barrio.
+
+## Clasificación prevista
+
+| Intervalo provisional | Nivel | Identificador accesible |
+|---|---|---|
+| 0–24 | Bajo | 1 + texto |
+| 25–49 | Moderado | 2 + texto |
+| 50–74 | Elevado | 3 + texto |
+| 75–100 | Muy elevado | 4 + texto |
+| Sin estimación válida | Información insuficiente | ? + texto |
+
+0 significa menor riesgo estimado y 100 mayor riesgo. Los umbrales necesitan calibración; no son tasas ni probabilidades. Los colores y umbrales se centralizarán en `safety-levels.config.ts`.
+
+## Requisitos para evaluar
+
+Una evaluación manual necesita evidencias verificadas y geográficamente pertinentes, una justificación sustantiva, responsable de revisión, fecha, versión de metodología y limitaciones. Los datos nacionales o metropolitanos no bastan para clasificar un NIL. Un operativo policial o una noticia aislada tampoco bastan.
+
+El algoritmo futuro deberá considerar categoría, gravedad, frecuencia comparable, antigüedad, calidad, corroboración independiente y relevancia turística. No se introduce una fórmula provisional que produzca cifras sin validación.
+
+## Confianza
+
+La confianza en la evaluación será insuficiente, baja, media o alta. Dependerá de la cobertura, actualidad, precisión y corroboración de las evidencias. No es el nivel de riesgo ni la fiabilidad de una sola institución. Ante evidencia insuficiente, el servicio se abstendrá de evaluar.
+
+## Estado de Milán
+
+No hay evaluaciones de riesgo por NIL validadas para esta versión. Los polígonos serán grises, con “información insuficiente” y sin score. Habrá evidencia contextual sobre estaciones y recomendaciones generales. No se calculará una media cuando una selección cruce varios barrios.
