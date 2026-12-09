@@ -1,0 +1,3 @@
+export default function Home() {
+  return <main className="foundation"><span className="brand">AreaWise<span>.</span></span><p className="eyebrow">MAPS · EVIDENCE · CONTEXT</p><h1>Explore your destination<br/>with confidence.</h1><p>Useful safety information about the areas where you plan to stay.</p><div className="foundation-note"><strong>Our journey starts in Milan.</strong><p>We are building an evidence-led city explorer. Follow the project as the map, sources and area analysis take shape.</p></div><a href="https://github.com/DevFrann/areawise">Follow the development on GitHub</a></main>;
+}

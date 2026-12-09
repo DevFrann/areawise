@@ -1,0 +1,43 @@
+{
+  "name": "areawise",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "maplibre-gl": "6.21.0",
+    "@turf/area": "latest",
+    "@turf/bbox": "latest",
+    "@turf/boolean-intersects": "latest",
+    "@turf/boolean-valid": "latest",
+    "@turf/kinks": "latest",
+    "@turf/circle": "latest",
+    "@turf/intersect": "latest",
+    "@turf/helpers": "latest",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/geojson": "latest",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.1",
+    "vitest": "5.1.2",
+    "@playwright/test": "latest",
+    "tsx": "latest"
+  }
+}
