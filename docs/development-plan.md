@@ -2,6 +2,15 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del jueves 10 · orden ajustado
+
+Se adelantan dos unidades independientes para incorporar el buscador sin publicar todavía el explorador completo:
+
+- `feat(domain): define safety models and localized risk levels` — contratos, validación Zod, colores y textos que necesita el buscador.
+- `feat(search): add neighborhood autocomplete with rounded focus styles` — componente reutilizable con listbox, navegación de teclado y foco verde redondeado.
+
+El mapa, sus datos y la integración del componente en las páginas permanecen en local para las próximas entregas. La secuencia siguiente se mantiene como desglose orientativo y se ajustará a las dependencias de cada entrega.
+
 ## Miércoles 9 · Presentación y base
 
 1. `docs: introduce AreaWise and its traveler-first vision` — README visual e identidad.

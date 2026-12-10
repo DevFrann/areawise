@@ -1,0 +1,128 @@
+.neighborhood-combobox {
+  position: relative;
+  margin-bottom: 12px;
+}
+.combobox-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #f8faf8;
+}
+.combobox-input-wrap:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #08685d24;
+  background: #fff;
+}
+.combobox-input-wrap > span:first-child {
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+.combobox-input-wrap input {
+  padding: 12px 0;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.combobox-chevron {
+  color: var(--muted);
+}
+.combobox-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 12;
+  border: 1px solid #c8d8d0;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 12px 30px #102e3626;
+  overflow: hidden;
+}
+.combobox-count {
+  padding: 9px 12px;
+  background: #f1f6f2;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.combobox-options {
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.combobox-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid #eef2ef;
+  background: white;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.combobox-option:hover,
+.combobox-option.active {
+  background: #e9f4ed;
+}
+.combobox-option[aria-selected="true"] {
+  font-weight: 700;
+  color: var(--teal);
+}
+.combobox-option > span:nth-child(2) {
+  flex: 1;
+}
+.combobox-empty {
+  padding: 14px;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.combobox-input-wrap input:focus,
+.combobox-input-wrap input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.neighborhood-combobox .field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.neighborhood-combobox .level-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .combobox-options {
+    max-height: 230px;
+  }
+}
+
+@media (forced-colors: active) {
+  .combobox-input-wrap:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
