@@ -11,6 +11,13 @@ Se adelantan dos unidades independientes para incorporar el buscador sin publica
 
 El mapa, sus datos y la integración del componente en las páginas permanecen en local para las próximas entregas. La secuencia siguiente se mantiene como desglose orientativo y se ajustará a las dependencias de cada entrega.
 
+## Entrega del sábado 12 · dos unidades
+
+- `fix(search): allow clearing neighborhoods and dismiss outside suggestions` — borrar y deseleccionar, botón de limpieza y cierre al pulsar fuera sin reabrir el desplegable.
+- `feat(data): add official Milan NIL geography with provenance` — 88 límites oficiales, procedencia, importador y pruebas de integridad; capa geográfica independiente de evidencias y evaluaciones.
+
+Se publica primero la cartografía que necesita el mapa. El explorador, el catálogo europeo y PostgreSQL/PostGIS continúan en local para las siguientes entregas. Se mantienen fechas reales y dos commits, sin adelantar el resto del MVP.
+
 ## Miércoles 9 · Presentación y base
 
 1. `docs: introduce AreaWise and its traveler-first vision` — README visual e identidad.

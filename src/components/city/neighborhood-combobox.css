@@ -31,6 +31,30 @@
 }
 .combobox-chevron {
   color: var(--muted);
+  user-select: none;
+  pointer-events: none;
+}
+.combobox-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eaf1ed;
+  color: var(--teal);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.combobox-clear:hover {
+  background: #dcebe2;
+}
+.combobox-clear:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
 }
 .combobox-dropdown {
   position: absolute;

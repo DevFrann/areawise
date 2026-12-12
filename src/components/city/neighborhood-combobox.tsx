@@ -18,7 +18,7 @@ interface Props {
   selectedId: string | null;
   query: string;
   onQueryChange: (value: string) => void;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
   onOpen?: () => void;
   zoneLevels?: Record<string, PrecautionLevel>;
 }
@@ -35,7 +35,10 @@ export function NeighborhoodCombobox({
   zoneLevels = {},
 }: Props) {
   const id = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const suppressFocusOpen = useRef(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const matches = zones.filter((zone) =>
@@ -52,6 +55,41 @@ export function NeighborhoodCombobox({
     setOpen(false);
     setActive(-1);
   };
+  const clear = () => {
+    onSelect(null);
+    onQueryChange("");
+    setOpen(false);
+    setActive(-1);
+    // Returning keyboard focus after clearing must not reopen suggestions.
+    suppressFocusOpen.current = true;
+    inputRef.current?.focus({ preventScroll: true });
+    suppressFocusOpen.current = false;
+  };
+  const openSuggestions = () => {
+    onQueryChange(selected?.name ?? query);
+    setOpen(true);
+    setActive(-1);
+    onOpen?.();
+  };
+
+  useEffect(() => {
+    const dismissOutside = (event: Event) => {
+      if (
+        event.target instanceof Node &&
+        rootRef.current?.contains(event.target)
+      )
+        return;
+      setOpen(false);
+      setActive(-1);
+    };
+    // Blur alone misses interactions with non-focusable map and panel elements.
+    document.addEventListener("pointerdown", dismissOutside, true);
+    document.addEventListener("focusin", dismissOutside, true);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside, true);
+      document.removeEventListener("focusin", dismissOutside, true);
+    };
+  }, []);
 
   useEffect(() => {
     if (open && active >= 0)
@@ -60,6 +98,7 @@ export function NeighborhoodCombobox({
 
   return (
     <div
+      ref={rootRef}
       className="neighborhood-combobox"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -74,6 +113,7 @@ export function NeighborhoodCombobox({
       <div className="combobox-input-wrap">
         <span aria-hidden="true">⌕</span>
         <input
+          ref={inputRef}
           id={id}
           role="combobox"
           aria-expanded={open}
@@ -88,19 +128,41 @@ export function NeighborhoodCombobox({
           )}
           value={open ? query : (selected?.name ?? query)}
           onFocus={() => {
-            onQueryChange("");
-            setOpen(true);
-            setActive(-1);
-            onOpen?.();
+            if (!suppressFocusOpen.current) openSuggestions();
+          }}
+          onClick={() => {
+            // After clear/Escape the input can still be focused. A deliberate
+            // click should reopen it even when no new focus event is emitted.
+            if (!open) openSuggestions();
           }}
           onChange={(event) => {
-            onQueryChange(event.target.value);
-            setOpen(true);
-            setActive(0);
+            // Editing invalidates the previously confirmed selection. Clear it
+            // before updating the query because the parent resets query too.
+            if (selectedId !== null) onSelect(null);
+            const nextQuery = event.target.value;
+            onQueryChange(nextQuery);
+            setOpen(nextQuery.length > 0);
+            setActive(nextQuery.length > 0 ? 0 : -1);
           }}
           onKeyDown={(event) => {
             if (event.key === "ArrowDown" || event.key === "ArrowUp") {
               event.preventDefault();
+              if (!open) {
+                const nextQuery = selected?.name ?? query;
+                onQueryChange(nextQuery);
+                const nextCount = zones.filter((zone) =>
+                  normalize(zone.name).includes(normalize(nextQuery)),
+                ).length;
+                setActive(
+                  nextCount
+                    ? event.key === "ArrowUp"
+                      ? nextCount - 1
+                      : 0
+                    : -1,
+                );
+                setOpen(true);
+                return;
+              }
               setOpen(true);
               setActive((current) =>
                 matches.length
@@ -122,9 +184,25 @@ export function NeighborhoodCombobox({
             } else if (event.key === "Tab") setOpen(false);
           }}
         />
-        <span aria-hidden="true" className="combobox-chevron">
-          ⌄
-        </span>
+        {selectedId !== null || query.length > 0 ? (
+          <button
+            type="button"
+            className="combobox-clear"
+            aria-label={t(
+              locale,
+              "Clear neighborhood selection",
+              "Limpiar selección de barrio",
+            )}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={clear}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        ) : (
+          <span aria-hidden="true" className="combobox-chevron">
+            ⌄
+          </span>
+        )}
       </div>
       {open && (
         <div className="combobox-dropdown">
