@@ -1,0 +1,10 @@
+{
+  "publisher": "Comune di Milano",
+  "dataset": "DS964 — NIL vigenti, PGT 2030",
+  "url": "https://dati.comune.milano.it/dataset/e8e765fc-d882-40b8-95d8-16ff3d39eb7c/resource/9c4e0776-56fc-4f3d-8a90-f4992a3be426/download/ds964_nil_wm.geojson",
+  "accessedAt": "2026-12-09",
+  "license": "CC BY (dataset); CC BY 4.0 site default",
+  "originalSha256": "780dfb9b3d18b11fd905e53c7faf634c2fdde76d057362da47e41505b66ccd4d",
+  "featureCount": 88,
+  "transformation": "Metadata normalized; original EPSG:4326 coordinates preserved. No boundary simplification."
+}
