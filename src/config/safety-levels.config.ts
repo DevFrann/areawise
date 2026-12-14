@@ -42,7 +42,7 @@ export const safetyLevels: Record<
     min: null,
     max: null,
     symbol: "?",
-    label: { en: "Insufficient data", es: "Sin datos suficientes" },
+    label: { en: "Insufficient data", es: "Información insuficiente" },
   },
 };
 export function levelForScore(score: number | null): PrecautionLevel {

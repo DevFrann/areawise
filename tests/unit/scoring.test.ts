@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { levelForScore } from "@/config/safety-levels.config";
 import { SafetyScoringService } from "@/services/safety-scoring.service";
-import { SafetyAssessmentSchema } from "@/domain/schemas";
+import {
+  SafetyAssessmentSchema,
+  type SafetyAssessment,
+  type SafetyEvidence,
+} from "@/domain/schemas";
 import { evidence, sources, zones } from "@/data/milan";
 describe("scoring abstention and thresholds", () => {
   it.each([
@@ -62,5 +66,126 @@ describe("scoring abstention and thresholds", () => {
         sources,
       ),
     ).toBeNull();
+  });
+});
+
+describe("context cannot justify a neighborhood classification", () => {
+  const service = new SafetyScoringService();
+  const operation = evidence.find((e) => e.id === "centrale-operation-2026")!;
+  const candidate: SafetyAssessment = {
+    zoneId: "milan-nil-10",
+    precautionLevel: "elevated",
+    score: 60,
+    confidenceLevel: "high",
+    methodologyVersion: service.methodologyVersion,
+    assessedAt: "2026-12-14",
+    evidenceIds: [operation.id],
+    limitations: ["Synthetic test candidate; not a published assessment"],
+    justification:
+      "Synthetic reviewed candidate used to test insufficient evidence",
+    reviewer: "test-reviewer",
+  };
+
+  it.each([
+    ["low", 10],
+    ["moderate", 35],
+    ["elevated", 60],
+    ["very-high", 90],
+    ["elevated", null],
+  ] as const)(
+    "rejects %s / %s backed only by the Centrale operation",
+    (level, score) => {
+      expect(SafetyAssessmentSchema.safeParse(candidate).success).toBe(true);
+      expect(
+        service.evaluate(
+          { ...candidate, precautionLevel: level, score },
+          [operation],
+          sources,
+        ),
+      ).toBeNull();
+    },
+  );
+
+  it("does not count duplicate references or multiple contextual records as corroboration", () => {
+    for (const ids of [
+      [operation.id, operation.id],
+      [operation.id, "centrale-stations-2025"],
+    ])
+      expect(
+        service.evaluate({ ...candidate, evidenceIds: ids }, evidence, sources),
+      ).toBeNull();
+  });
+
+  // These synthetic fixtures test the manual validation path, not real safety data.
+  const direct: SafetyEvidence[] = ["a", "b"].map((suffix) => ({
+    ...operation,
+    id: `test-direct-${suffix}`,
+    sourceIds: [`test-source-${suffix}`],
+    category: "theft",
+    touristRelevance: "direct",
+  }));
+  const independentSources = direct.map((e, index) => ({
+    ...sources[0],
+    id: e.sourceIds[0],
+    publisher: `Test institution ${index}`,
+    url: `https://institution-${index}.example.test/evidence`,
+  }));
+  const directCandidate = {
+    ...candidate,
+    evidenceIds: direct.map((e) => e.id),
+  };
+
+  it("rejects one direct record even when contextual records or unrelated evidence are available", () => {
+    for (const ids of [[direct[0].id], [direct[0].id, operation.id]])
+      expect(
+        service.evaluate(
+          { ...candidate, evidenceIds: ids },
+          [...direct, operation],
+          [...independentSources, ...sources],
+        ),
+      ).toBeNull();
+  });
+
+  it("does not treat two URLs from the same publisher as independent support", () => {
+    expect(
+      service.evaluate(
+        directCandidate,
+        direct,
+        independentSources.map((s) => ({
+          ...s,
+          publisher: "Same institution",
+        })),
+      ),
+    ).toBeNull();
+  });
+
+  it("retains manual review validation when independent direct support passes the exclusions", () => {
+    expect(
+      service.evaluate(directCandidate, direct, independentSources),
+    ).toEqual(directCandidate);
+    expect(
+      service.evaluate(
+        { ...directCandidate, score: 10 },
+        direct,
+        independentSources,
+      ),
+    ).toBeNull();
+    expect(
+      service.evaluate(
+        directCandidate,
+        [{ ...direct[0], verificationStatus: "pending" }, direct[1]],
+        independentSources,
+      ),
+    ).toBeNull();
+  });
+
+  it("allows explicit unknown risk with a null score while retaining its contextual reference", () => {
+    const unknown: SafetyAssessment = {
+      ...candidate,
+      precautionLevel: "unknown",
+      score: null,
+      confidenceLevel: "insufficient",
+    };
+    expect(service.evaluate(unknown, [operation], sources)).toEqual(unknown);
   });
 });

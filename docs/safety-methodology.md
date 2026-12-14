@@ -20,6 +20,14 @@ Una evaluación manual necesita evidencias verificadas y geográficamente pertin
 
 El algoritmo futuro deberá considerar categoría, gravedad, frecuencia comparable, antigüedad, calidad, corroboración independiente y relevancia turística. No se introduce una fórmula provisional que produzca cifras sin validación.
 
+### Exclusiones del validador manual
+
+Los operativos policiales y las evidencias marcadas como contexto se conservan para consulta, con su fecha, fuente y limitaciones, pero no cuentan como respaldo para clasificar un barrio. El servicio rechaza cualquier nivel distinto de desconocido si las referencias citadas no incluyen al menos dos evidencias directas distintas, ajenas a la categoría de operativos, con fuentes de al menos dos editores diferentes. Duplicar identificadores, añadir contexto o enlazar dos páginas del mismo editor no satisface estas guardas.
+
+Son condiciones de exclusión, no una regla que declare suficientes dos hechos o dos editores. No sustituyen la revisión editorial, la comparabilidad de los datos ni la calibración pendiente. El servicio sigue sin generar puntuaciones automáticamente.
+
+Caso de regresión: si el operativo de Centrale es la única evidencia, una evaluación manual propuesta se descarta, el barrio permanece gris, con «Información insuficiente» y sin puntuación, y el operativo sigue visible como contexto fechado con enlace a la Prefettura.
+
 ## Confianza
 
 La confianza en la evaluación será insuficiente, baja, media o alta. Dependerá de la cobertura, actualidad, precisión y corroboración de las evidencias. No es el nivel de riesgo ni la fiabilidad de una sola institución. Ante evidencia insuficiente, el servicio se abstendrá de evaluar.

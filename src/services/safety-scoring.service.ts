@@ -39,6 +39,22 @@ export class SafetyScoringService {
       )
     )
       return null;
+    if (a.precautionLevel !== "unknown") {
+      // Context and policing remain visible, but do not support a classification.
+      const supporting = referenced.filter(
+        (e): e is SafetyEvidence =>
+          !!e && e.touristRelevance === "direct" && e.category !== "policing",
+      );
+      const publishers = new Set(
+        sources
+          .filter((s) => supporting.some((e) => e.sourceIds.includes(s.id)))
+          .map((s) => s.publisher.trim().replace(/\s+/g, " ").toLowerCase())
+          .filter(Boolean),
+      );
+      // Exclusion rules only: passing them does not establish a calibrated risk model.
+      if (new Set(supporting.map((e) => e.id)).size < 2 || publishers.size < 2)
+        return null;
+    }
     if (a.score !== null && levelForScore(a.score) !== a.precautionLevel)
       return null;
     return a;
