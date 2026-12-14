@@ -27,3 +27,9 @@ OpenStreetMap requiere [atribución](https://www.openstreetmap.org/copyright) y 
 ## Mantenimiento
 
 Cada fuente debe registrar URL, editor, fecha publicada o `null`, fecha de acceso, licencia, alcance y fiabilidad. Cada evidencia debe registrar fecha del hecho si se conoce, precisión geográfica, categorías, verificación y limitaciones. Una revisión de vigencia será necesaria antes de la publicación del MVP: la fecha de consulta no equivale a la de un incidente.
+
+## Módulo de datos publicado · 14 de diciembre de 2026
+
+`src/data/milan/index.ts` reúne las geometrías oficiales, 5 fuentes registradas y 4 evidencias validadas con Zod. Dos describen actuaciones institucionales fechadas en Centrale (`milan-nil-10`); las otras dos son consejos nacionales sin asociación a NIL. ISTAT figura como fuente de investigación, sin indicadores importados. La lista de evaluaciones permanece vacía.
+
+El repositorio asíncrono `src/services/bundled-city.repository.ts` permite consultar estos datos sin depender de React, Next.js ni una base de datos. Las pruebas comprueban referencias, separación del contexto nacional y aislamiento de ciudades desconocidas. La integración con el explorador y la persistencia se publicarán después.

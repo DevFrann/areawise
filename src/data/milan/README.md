@@ -19,4 +19,4 @@ npx vitest run tests/unit/milan-geography.test.ts
 
 El script reutiliza `nil-original.geojson` si ya existe; si no, descarga el recurso municipal registrado. El original se conserva fuera de Git. La fecha de consulta corresponde a la descarga verificada del 9 de diciembre de 2026: al realizar una nueva descarga, revisar y actualizar esa fecha y la procedencia antes de aceptar cambios.
 
-Esta entrega publica la capa de datos. La integración con el mapa, las evidencias y la persistencia se publicarán en unidades posteriores.
+La capa publicada incluye también `index.ts`, con 5 fuentes, 2 evidencias locales fechadas sobre Centrale y 2 consejos nacionales sin asignación a NIL. No hay evaluaciones ni scores validados. El repositorio asíncrono permite consultar ciudad, geometrías, fuentes y evidencias. La integración con el mapa y la persistencia se publicará en unidades posteriores.

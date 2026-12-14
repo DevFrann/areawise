@@ -18,6 +18,15 @@ El mapa, sus datos y la integración del componente en las páginas permanecen e
 
 Se publica primero la cartografía que necesita el mapa. El explorador, el catálogo europeo y PostgreSQL/PostGIS continúan en local para las siguientes entregas. Se mantienen fechas reales y dos commits, sin adelantar el resto del MVP.
 
+## Entrega del lunes 14 · dos unidades
+
+Se continúa por las dependencias de la cartografía ya publicada:
+
+- `feat(data): add institutional Milan evidence and bundled repository` — 5 fuentes, 2 evidencias locales fechadas en Centrale y 2 consejos nacionales separados, sin evaluaciones; repositorio asíncrono y pruebas de integridad.
+- `feat(scoring): validate reviewed assessments and abstain without evidence` — validación de referencias, verificación y precisión local, coherencia entre nivel y score, pruebas y comando de validación de datos.
+
+El mapa, las rutas de contenido, SEO, el catálogo europeo y PostgreSQL/PostGIS permanecen en local para próximas entregas. Se publican dos cambios reales con la fecha de creación, manteniendo el README acorde con el código entregado.
+
 ## Miércoles 9 · Presentación y base
 
 1. `docs: introduce AreaWise and its traveler-first vision` — README visual e identidad.
