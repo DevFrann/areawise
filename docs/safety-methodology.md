@@ -27,3 +27,9 @@ La confianza en la evaluación será insuficiente, baja, media o alta. Depender�
 ## Estado de Milán
 
 No hay evaluaciones de riesgo por NIL validadas para esta versión. Los polígonos serán grises, con “información insuficiente” y sin score. Habrá evidencia contextual sobre estaciones y recomendaciones generales. No se calculará una media cuando una selección cruce varios barrios.
+
+## Validación publicada · 14 de diciembre de 2026
+
+`SafetyScoringService` valida las candidatas con el contrato Zod y comprueba que cada evidencia exista, esté verificada, pertenezca a la zona evaluada, tenga precisión de zona o lugar y cite fuentes registradas. Si hay score, debe coincidir con el nivel centralizado. Una candidatura inválida se descarta con `null`; el servicio no genera evaluaciones a partir de noticias ni consejos nacionales.
+
+`npm run data:validate` comprueba los 88 NIL, identificadores y slugs únicos, referencias de ciudad, zona y fuente, la separación de los consejos nacionales y la validez de cualquier evaluación incluida. El módulo de Milán conserva cero evaluaciones. Esta validación técnica no sustituye la revisión editorial ni la calibración pendiente; la integración en el mapa y la persistencia se publicarán después.

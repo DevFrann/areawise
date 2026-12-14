@@ -65,7 +65,7 @@ Arquitectura orientada al frontend, con lógica geoespacial separada de React y 
 
 Este repositorio está en construcción. Las funcionalidades anteriores describen el objetivo del MVP; su incorporación se publicará en cambios pequeños y revisables. Consulta el [plan de entregas](docs/development-plan.md) para seguir el avance.
 
-Las entregas publicadas incluyen la base técnica, los contratos de seguridad, el buscador reutilizable y los 88 NIL oficiales de Milán. El módulo de datos incorpora 5 fuentes y 4 evidencias: dos contextos locales fechados sobre Centrale y dos consejos nacionales separados. No hay evaluaciones ni puntuaciones validadas. El mapa, las fichas y la herramienta de análisis llegarán en las siguientes entregas.
+Las entregas publicadas incluyen la base técnica, los contratos de seguridad, el buscador reutilizable y los 88 NIL oficiales de Milán. El módulo de datos incorpora 5 fuentes y 4 evidencias: dos contextos locales fechados sobre Centrale y dos consejos nacionales separados. El servicio de scoring rechaza clasificaciones sin evidencia local verificada o con referencias o puntuaciones incoherentes; no hay evaluaciones ni puntuaciones validadas. El mapa, las fichas y la herramienta de análisis llegarán en las siguientes entregas.
 
 ### Arranque de la base técnica
 
@@ -81,6 +81,8 @@ Abre [localhost:3000](http://localhost:3000). Para comprobar la base:
 ```bash
 npm run lint
 npm run typecheck
+npm run data:validate
+npm test
 npm run build
 ```
 

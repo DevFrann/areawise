@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "data:import": "node scripts/import-milan.mjs",
+    "data:validate": "tsx scripts/validate-data.ts"
   },
   "dependencies": {
     "next": "16.5.1",
