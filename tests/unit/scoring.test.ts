@@ -123,12 +123,15 @@ describe("context cannot justify a neighborhood classification", () => {
     sourceIds: [`test-source-${suffix}`],
     category: "theft",
     touristRelevance: "direct",
+    recordType: "comparative-data",
+    geographicPrecision: "zone",
   }));
   const independentSources = direct.map((e, index) => ({
     ...sources[0],
     id: e.sourceIds[0],
     publisher: `Test institution ${index}`,
     url: `https://institution-${index}.example.test/evidence`,
+    sourceType: "official-statistics" as const,
   }));
   const directCandidate = {
     ...candidate,
@@ -187,5 +190,14 @@ describe("context cannot justify a neighborhood classification", () => {
       confidenceLevel: "insufficient",
     };
     expect(service.evaluate(unknown, [operation], sources)).toEqual(unknown);
+  });
+  it("rejects several independently published incidents without comparable neighborhood data", () => {
+    expect(
+      service.evaluate(
+        directCandidate,
+        direct.map((e) => ({ ...e, recordType: "incident" })),
+        independentSources,
+      ),
+    ).toBeNull();
   });
 });

@@ -43,11 +43,28 @@ export class SafetyScoringService {
       // Context and policing remain visible, but do not support a classification.
       const supporting = referenced.filter(
         (e): e is SafetyEvidence =>
-          !!e && e.touristRelevance === "direct" && e.category !== "policing",
+          !!e &&
+          e.touristRelevance === "direct" &&
+          e.category !== "policing" &&
+          e.recordType === "comparative-data" &&
+          e.geographicPrecision === "zone" &&
+          e.sourceIds.some((id) =>
+            sources.some(
+              (s) =>
+                s.id === id &&
+                s.sourceType === "official-statistics" &&
+                s.reliability === "primary",
+            ),
+          ),
       );
       const publishers = new Set(
         sources
-          .filter((s) => supporting.some((e) => e.sourceIds.includes(s.id)))
+          .filter(
+            (s) =>
+              s.sourceType === "official-statistics" &&
+              s.reliability === "primary" &&
+              supporting.some((e) => e.sourceIds.includes(s.id)),
+          )
           .map((s) => s.publisher.trim().replace(/\s+/g, " ").toLowerCase())
           .filter(Boolean),
       );

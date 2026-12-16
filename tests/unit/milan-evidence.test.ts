@@ -58,4 +58,25 @@ describe("Milan evidence and source integrity", () => {
     expect(await cityRepository.getEvidence("unknown-city")).toEqual([]);
     expect(await cityRepository.getAssessments("unknown-city")).toEqual([]);
   });
+  it("rejects a proposed Centrale score when reading bundled city assessments", async () => {
+    const originalCount = assessments.length;
+    assessments.push({
+      zoneId: "milan-nil-10",
+      precautionLevel: "elevated",
+      score: 60,
+      confidenceLevel: "high",
+      methodologyVersion: "manual-reviewed-v1",
+      assessedAt: "2026-12-14",
+      evidenceIds: ["centrale-operation-2026"],
+      limitations: ["Test only; never saved"],
+      justification:
+        "A synthetic proposal supported solely by the Centrale police operation",
+      reviewer: "test-reviewer",
+    });
+    try {
+      expect(await cityRepository.getAssessments("milan")).toEqual([]);
+    } finally {
+      assessments.splice(originalCount);
+    }
+  });
 });
