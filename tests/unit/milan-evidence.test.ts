@@ -25,11 +25,25 @@ describe("Milan evidence and source integrity", () => {
     const local = evidence.filter((item) => item.zoneIds.length > 0);
     expect(national).toHaveLength(2);
     expect(national.every((item) => item.zoneIds.length === 0)).toBe(true);
-    expect(local).toHaveLength(2);
-    expect(local.every((item) => item.zoneIds.includes("milan-nil-10"))).toBe(
-      true,
+    expect(new Set(local.flatMap((item) => item.zoneIds))).toEqual(
+      new Set(["milan-nil-10", "milan-nil-1", "milan-nil-21", "milan-nil-2"]),
     );
-    expect(local.every((item) => item.eventDate !== null)).toBe(true);
+    expect(
+      local
+        .filter((item) => item.eventDate === null)
+        .every((item) => item.datePrecision === "unknown"),
+    ).toBe(true);
+    expect(
+      evidence.find(
+        (item) => item.id === "darsena-navigli-operation-2026-12-05",
+      )?.zoneIds,
+    ).toEqual([]);
+    expect(
+      evidence.find((item) => item.id === "atm-night-network-advice")?.zoneIds,
+    ).toEqual([]);
+    expect(new Set(evidence.map((item) => item.eventKey)).size).toBe(
+      evidence.length,
+    );
     expect(assessments).toEqual([]);
   });
 

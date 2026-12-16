@@ -18,7 +18,7 @@ La cobertura geográfica prevista incluye los 88 NIL del dataset oficial. Eso no
 
 Las actuaciones policiales se asociarán al NIL que contiene el lugar mencionado únicamente como contexto localizado. No se convertirán sus calles ni sus operativos en una clasificación de seguridad para todo el polígono. Las recomendaciones nacionales se mostrarán aparte.
 
-No se han verificado todavía fuentes locales suficientes sobre estafas o robos con violencia para incorporar afirmaciones por barrio. No se usan referencias de prensa sin revisión, recuentos de noticias como tasas, ni inferencias basadas en características de las personas.
+Los relatos puntuales revisados no ofrecen series comparables suficientes para clasificar la seguridad de un barrio. No se usan referencias de prensa sin revisión, recuentos de noticias como tasas, ni inferencias basadas en características de las personas.
 
 ## Cartografía base
 
@@ -33,3 +33,24 @@ Cada fuente debe registrar URL, editor, fecha publicada o `null`, fecha de acces
 `src/data/milan/index.ts` reúne las geometrías oficiales, 5 fuentes registradas y 4 evidencias validadas con Zod. Dos describen actuaciones institucionales fechadas en Centrale (`milan-nil-10`); las otras dos son consejos nacionales sin asociación a NIL. ISTAT figura como fuente de investigación, sin indicadores importados. La lista de evaluaciones permanece vacía.
 
 El repositorio asíncrono `src/services/bundled-city.repository.ts` permite consultar estos datos sin depender de React, Next.js ni una base de datos. Las pruebas comprueban referencias, separación del contexto nacional y aislamiento de ciudades desconocidas. La integración con el explorador y la persistencia se publicarán después.
+
+## Registros revisados el 14 de diciembre · entrega del 16
+
+El módulo incorpora seis registros a los cuatro anteriores: **11 fuentes, 10 registros, 88 NIL oficiales y cero evaluaciones**. Se conservan las fechas originales de publicación y de consulta; publicar este código el 16 no significa que las fuentes se hayan revisado de nuevo ese día. El registro institucional de octubre de 2025 permanece como contexto histórico anterior a los últimos doce meses.
+
+| Registro incorporado | Fecha del hecho / publicación | Asignación y fuente |
+| --- | --- | --- |
+| Operativo en Centrale | 09/12/2026 / 10/12/2026 | NIL 10, limitado a Piazza Duca d’Aosta. [Prefettura](https://prefettura.interno.gov.it/it/prefetture/milano/comunicazioni/azione-interforze-ad-alto-impatto-area-stazione-centrale-milano). |
+| Sustracción en Piazza Diaz | Día sin confirmar / 04/09/2026 | NIL 1, Duomo. [Corriere Milano](https://milano.corriere.it/notizie/cronaca/26_settembre_04/milano-passante-rapinata-dell-orologio-da-70-mila-euro-e-dell-anello-a-porta-venezia-l-aggressore-fugge-in-monopattino-0fecfa50-a970-4709-88ff-0d5c12343xlk_amp.shtml). El otro episodio del artículo no se asigna automáticamente. |
+| Hecho en via Hayez | 23/09/2026, deducido del miércoles anterior / 26/09/2026 | NIL 21, Buenos Aires–Porta Venezia–Porta Monforte. [Corriere Milano](https://milano.corriere.it/notizie/cronaca/26_settembre_26/scippato-in-porta-venezia-il-vice-di-confcommercio-a-milano-la-situazione-e-degenerata-ma-non-cambio-vita-a5ef296d-760b-4499-86ed-7f3d29b46xlk_amp.shtml). |
+| Hecho en via Fiori Chiari | 13/06/2026, deducido del sábado anterior / 16/06/2026 | NIL 2, Brera. [Il Giorno](https://www.ilgiorno.it/milano/cronaca/ladri-orologio-un-milione-euro-kbas77te). La persecución posterior no genera otros registros. |
+| Controles Darsena/Navigli | 05/12/2026, deducido de la noche anterior / 06/12/2026 | Contexto de ciudad, sin perímetro que permita asignar un NIL. [Rai TGR / ANSA](https://www.rainews.it/tgr/lombardia/articoli/2026/12/a-milano-controlli-tra-la-darsena-e-i-navigli-164-persone-identificate-31615983-14af-494c-b5c2-b8ed131f6e7c.html). |
+| Información de transporte nocturno | Servicio general / publicación sin fecha visible | Sin NIL asignado. [ATM](https://www.atm.it/IT/ALTRISERVIZI/TRASPORTO/Pagine/rete_notturna.aspx). Horarios e incidencias deben volver a consultarse antes del viaje. |
+
+Se almacenan resúmenes originales, URLs, fechas conocidas, tipo, precisión y limitaciones. Las fechas relativas se señalan como deducidas; las desconocidas permanecen en null. No se guardan artículos completos ni datos personales de víctimas. La lectura de una crónica no acredita una resolución judicial ni una estimación de riesgo.
+
+Las claves estables identifican hechos, no URLs. Los incidentes, operativos, avisos y consejos se distinguen mediante el tipo de registro. Las geometrías de lugares públicos de OpenStreetMap (atribución ODbL) están en location-references.json. La validación Turf exige una única intersección con el NIL declarado. Un tramo de calle indica un ámbito aproximado, nunca el punto exacto del incidente. Los otros 84 NIL no tienen registros locales revisados.
+
+Prefettura se comprobó mediante HTTP directo con respuesta 200 cuando falló el lector web. Questura devolvió acceso denegado y Comune/Fare Impresa devolvió 403: sus titulares no se incorporaron como evidencias verificadas. No se confirmó un aviso vigente suficientemente delimitado para añadirlo. La información de ATM es servicio de transporte, no una alerta de seguridad.
+
+Esta entrega publica los datos y su validación, sin modificar los límites oficiales ni incorporar el explorador, el catálogo europeo, la demo o una base de datos. No hay scraping recurrente ni nuevas evaluaciones.

@@ -89,6 +89,26 @@ export const SafetyEvidenceSchema = z.object({
   limitations: LocalizedTextSchema,
   severity: z.enum(["unspecified", "minor", "serious"]),
   touristRelevance: z.enum(["direct", "contextual"]),
+  recordType: z
+    .enum([
+      "incident",
+      "police-operation",
+      "notice",
+      "transport-advice",
+      "travel-advice",
+      "comparative-data",
+    ])
+    .optional(),
+  publishedAt: z.iso.date().nullable().optional(),
+  reviewedAt: z.iso.date().optional(),
+  eventKey: z.string().min(1).optional(),
+  datePrecision: z
+    .enum(["day", "relative-day", "unknown", "ongoing"])
+    .optional(),
+  validFrom: z.iso.date().nullable().optional(),
+  validUntil: z.iso.date().nullable().optional(),
+  locationReferenceId: z.string().optional(),
+  assignmentNotes: LocalizedTextSchema.optional(),
 });
 export const PrecautionLevelSchema = z.enum([
   "low",

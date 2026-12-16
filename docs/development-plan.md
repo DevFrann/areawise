@@ -1,4 +1,4 @@
-# Plan de entregas · 9–15 de diciembre de 2026
+# Plan de entregas · diciembre de 2026
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
@@ -26,6 +26,13 @@ Se continúa por las dependencias de la cartografía ya publicada:
 - `feat(scoring): validate reviewed assessments and abstain without evidence` — validación de referencias, verificación y precisión local, coherencia entre nivel y score, pruebas y comando de validación de datos.
 
 El mapa, las rutas de contenido, SEO, el catálogo europeo y PostgreSQL/PostGIS permanecen en local para próximas entregas. Se publican dos cambios reales con la fecha de creación, manteniendo el README acorde con el código entregado.
+
+## Entrega del miércoles 16 · dos unidades
+
+- `feat(data): add verified Milan travel records and spatial validation` — seis registros revisados el 14 de diciembre, metadatos de fechas y tipos, claves por hecho, referencias públicas de ubicación y validación de su asignación a los NIL. El módulo reúne 11 fuentes y 10 registros, sin evaluaciones.
+- `fix(scoring): require comparable data and validate bundled assessments` — clasificaciones respaldadas por datos comparables de NIL con fuentes estadísticas oficiales primarias; validación también al leer las evaluaciones del repositorio de archivos y pruebas de regresión de Centrale.
+
+La entrega conserva las fechas reales de revisión de fuentes y de creación de los commits. El mapa, sus fichas, el catálogo europeo, la demo y el adaptador PostgreSQL continúan en local; el README publicado describe únicamente los módulos entregados.
 
 ## Miércoles 9 · Presentación y base
 

@@ -4,6 +4,7 @@ import {
   SafetyEvidenceSchema,
   type SafetyAssessment,
 } from "@/domain/schemas";
+import { reviewedSources, reviewedEvidence } from "./verified-records";
 const accessedAt = "2026-12-09";
 export const sources = [
   {
@@ -36,7 +37,7 @@ export const sources = [
     url: "https://prefettura.interno.gov.it/it/prefetture/milano/comunicazioni/nuovo-servizio-straordinario-ad-alto-impatto-stazione-centrale",
     publisher: "Prefettura di Milano",
     publishedAt: "2026-09-09",
-    accessedAt,
+    accessedAt: "2026-12-14",
     sourceType: "official-release",
     license:
       "Specific reuse licence unconfirmed; metadata and original summary only",
@@ -68,6 +69,7 @@ export const sources = [
     reliability: "primary",
     geography: "Metropolitan cities · 2022 observations",
   },
+  ...reviewedSources,
 ].map((s) => EvidenceSourceSchema.parse(s));
 const advice = {
   en: "Keep bags closed and within sight. Plan your connection before leaving the station.",
@@ -76,6 +78,12 @@ const advice = {
 export const evidence = [
   {
     id: "centrale-operation-2026",
+    recordType: "police-operation",
+    eventKey: "milan-centrale-operation-2026-09-08",
+    publishedAt: "2026-09-09",
+    reviewedAt: "2026-12-14",
+    datePrecision: "relative-day",
+    locationReferenceId: "duca-aosta",
     cityId: "milan",
     zoneIds: ["milan-nil-10"],
     category: "policing",
@@ -98,6 +106,12 @@ export const evidence = [
   },
   {
     id: "centrale-stations-2025",
+    recordType: "notice",
+    eventKey: "milan-stations-review-2025-10-31",
+    publishedAt: "2025-10-31",
+    reviewedAt: "2026-12-09",
+    datePrecision: "day",
+    locationReferenceId: "duca-aosta",
     cityId: "milan",
     zoneIds: ["milan-nil-10"],
     category: "transport",
@@ -120,6 +134,11 @@ export const evidence = [
   },
   {
     id: "italy-pickpocketing",
+    recordType: "travel-advice",
+    eventKey: "fcdo-italy-pickpocketing-advice",
+    publishedAt: null,
+    reviewedAt: "2026-12-09",
+    datePrecision: "ongoing",
     cityId: "milan",
     zoneIds: [],
     category: "pickpocketing",
@@ -147,6 +166,11 @@ export const evidence = [
   },
   {
     id: "italy-transport",
+    recordType: "travel-advice",
+    eventKey: "fcdo-italy-transport-advice",
+    publishedAt: null,
+    reviewedAt: "2026-12-09",
+    datePrecision: "ongoing",
     cityId: "milan",
     zoneIds: [],
     category: "transport",
@@ -167,5 +191,6 @@ export const evidence = [
     severity: "unspecified",
     touristRelevance: "direct",
   },
+  ...reviewedEvidence,
 ].map((e) => SafetyEvidenceSchema.parse(e));
 export const assessments: SafetyAssessment[] = [];
