@@ -41,6 +41,8 @@ export const GeographicZoneSchema = z.object({
   slug: z.string(),
   geometry: GeometrySchema,
   zoneType: z.enum(["nil", "neighborhood", "district"]),
+  parentZoneId: z.string().nullable().optional(),
+  sourceId: z.string().nullable().optional(),
 });
 export const EvidenceSourceSchema = z.object({
   id: z.string(),

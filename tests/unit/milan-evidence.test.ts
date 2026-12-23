@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assessments, evidence, milan, sources, zones } from "@/data/milan";
 import { cityRepository } from "@/services/bundled-city.repository";
+import { BundledCatalogRepository } from "@/services/bundled-catalog.repository";
 
 describe("Milan evidence and source integrity", () => {
   it("keeps stable, unique evidence and source identifiers with valid references", () => {
@@ -58,7 +59,7 @@ describe("Milan evidence and source integrity", () => {
     expect(await cityRepository.getEvidence("unknown-city")).toEqual([]);
     expect(await cityRepository.getAssessments("unknown-city")).toEqual([]);
   });
-  it("rejects a proposed Centrale score when reading bundled city assessments", async () => {
+  it("rejects a proposed Centrale score at both bundled read boundaries", async () => {
     const originalCount = assessments.length;
     assessments.push({
       zoneId: "milan-nil-10",
@@ -75,6 +76,9 @@ describe("Milan evidence and source integrity", () => {
     });
     try {
       expect(await cityRepository.getAssessments("milan")).toEqual([]);
+      expect(
+        await new BundledCatalogRepository().getAssessment("milan-nil-10"),
+      ).toBeNull();
     } finally {
       assessments.splice(originalCount);
     }
