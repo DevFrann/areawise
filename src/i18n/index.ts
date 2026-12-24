@@ -22,3 +22,21 @@ export const date = (locale: Locale, value: string) =>
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(value));
+
+export const recordTypeName = (locale: Locale, type: string) =>
+  ({
+    incident: t(locale, "Reported incidents", "Incidentes documentados"),
+    "police-operation": t(locale, "Police operations", "Operativos policiales"),
+    notice: t(locale, "Notices", "Avisos"),
+    "transport-advice": t(
+      locale,
+      "Transport information",
+      "Información de transporte",
+    ),
+    "travel-advice": t(
+      locale,
+      "General travel advice",
+      "Consejos generales de viaje",
+    ),
+    "comparative-data": t(locale, "Comparable data", "Datos comparables"),
+  })[type] ?? type;

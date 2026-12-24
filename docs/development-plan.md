@@ -2,6 +2,11 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del jueves 24
+
+- `feat(analysis): analyze local selections against official boundaries` incorpora el servicio Turf para calcular superficie, barrios y cobertura a partir de un polígono o multipolígono. Las pruebas cubren selecciones de Milán, contactos sin superficie y resultados con información insuficiente.
+- `feat(evidence): render travel records with dates and source links` incorpora las tarjetas reutilizables en español e inglés con enlaces al origen, fecha del hecho, fecha de publicación y limitaciones. Los registros se agrupan por tipo.
+
 ## Entrega del jueves 10 · orden ajustado
 
 Se adelantan dos unidades independientes para incorporar el buscador sin publicar todavía el explorador completo:
