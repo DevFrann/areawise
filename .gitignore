@@ -9,3 +9,5 @@ test-results/
 *.tsbuildinfo
 src/data/milan/nil-original.geojson
 *.log
+public/workers/
+.local/
