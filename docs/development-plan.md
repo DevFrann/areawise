@@ -2,6 +2,11 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del sábado 26
+
+- `chore(map): prepare same-origin MapLibre worker assets` prepara el worker modular, su módulo compartido y su licencia durante la instalación. Next.js los sirve desde el mismo origen que la aplicación.
+- `feat(map): render neighborhood boundaries and drawn areas` incorpora el componente reutilizable de mapa con polígonos oficiales, filtros, selección de barrio y edición de puntos. El componente utiliza los niveles que recibe y muestra en gris los barrios sin evaluación. La integración con las rutas del explorador queda para otra entrega.
+
 ## Entrega del jueves 24
 
 - `feat(analysis): analyze local selections against official boundaries` incorpora el servicio Turf para calcular superficie, barrios y cobertura a partir de un polígono o multipolígono. Las pruebas cubren selecciones de Milán, contactos sin superficie y resultados con información insuficiente.
