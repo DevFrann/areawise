@@ -2,6 +2,13 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del domingo 27
+
+- `feat(api): expose paginated country and city directories` publica `GET /api/countries` y `GET /api/countries/:id/cities`. La búsqueda admite nombres en ambos idiomas y los listados validan `q`, `page` y `pageSize` (máximo 100).
+- `feat(api): expose neighborhood geometry and reviewed assessments` publica `GET /api/cities/:id/zones`, `GET /api/zones/:id` y `GET /api/zones/:id/assessment`. La geometría está disponible en el detalle. El endpoint de evaluación devuelve `assessment: null` y `dataStatus: "insufficient"` para los NIL de Milán.
+
+Estas rutas funcionan con los archivos del repositorio. Las pruebas HTTP se ejecutan contra la app compilada.
+
 ## Entrega del sábado 26
 
 - `chore(map): prepare same-origin MapLibre worker assets` prepara el worker modular, su módulo compartido y su licencia durante la instalación. Next.js los sirve desde el mismo origen que la aplicación.
