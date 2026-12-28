@@ -2,6 +2,11 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del lunes 28
+
+- `feat(i18n): publish English and Spanish landing pages` habilita las portadas `/en` y `/es` con cambio de idioma, metadatos canónicos y un enlace al contenido principal. La ruta `/` abre la versión en inglés.
+- `feat(seo): expose sitemap and robots for localized pages` publica el sitemap de las dos portadas y el archivo que indica dónde encontrarlo. Configura `NEXT_PUBLIC_SITE_URL` con el dominio del despliegue antes de compilar.
+
 ## Entrega del domingo 27
 
 - `feat(api): expose paginated country and city directories` publica `GET /api/countries` y `GET /api/countries/:id/cities`. La búsqueda admite nombres en ambos idiomas y los listados validan `q`, `page` y `pageSize` (máximo 100).
