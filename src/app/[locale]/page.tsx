@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, t } from "@/i18n";
+import { countriesPath } from "@/lib/catalog-paths";
 import { metadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -64,6 +65,11 @@ export default async function Home({ params }: Props) {
           )}
         </p>
       </div>
+      <p>
+        <Link href={countriesPath(locale)}>
+          {t(locale, "Browse destinations", "Explorar destinos")}
+        </Link>
+      </p>
       <a href="https://github.com/DevFrann/areawise">
         {t(
           locale,
