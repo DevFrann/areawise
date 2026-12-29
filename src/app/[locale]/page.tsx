@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { catalogData } from "@/components/catalog/catalog-pages";
+import { CitySearch } from "@/components/city/city-search";
 import { isLocale, t } from "@/i18n";
-import { countriesPath } from "@/lib/catalog-paths";
 import { metadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const destinations = await catalogData();
   const other = locale === "en" ? "es" : "en";
 
   return (
@@ -65,11 +67,7 @@ export default async function Home({ params }: Props) {
           )}
         </p>
       </div>
-      <p>
-        <Link href={countriesPath(locale)}>
-          {t(locale, "Browse destinations", "Explorar destinos")}
-        </Link>
-      </p>
+      <CitySearch locale={locale} {...destinations} showCityLinks={false} />
       <a href="https://github.com/DevFrann/areawise">
         {t(
           locale,

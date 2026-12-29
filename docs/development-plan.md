@@ -2,6 +2,11 @@
 
 Desarrollar el MVP completo en local y publicar unidades coherentes durante una semana. Las fechas son un plan de trabajo, no una automatización. Cada commit conserva la fecha real en que se crea. La publicación diaria será manual junto con la revisión de sus cambios.
 
+## Entrega del martes 29
+
+- `feat(catalog): publish bilingual destination directories` incorpora las rutas `/es/paises` y `/en/countries`, fichas por país y filtros para 13 países y 25 ciudades. El sitemap enlaza el catálogo y el país del piloto.
+- `feat(search): add city search to localized landing pages` permite buscar ciudades con sus nombres en ambos idiomas desde la portada. El resultado de Milán enlaza a Italia mientras se prepara el acceso al explorador.
+
 ## Entrega del lunes 28
 
 - `feat(i18n): publish English and Spanish landing pages` habilita las portadas `/en` y `/es` con cambio de idioma, metadatos canónicos y un enlace al contenido principal. La ruta `/` abre la versión en inglés.

@@ -275,3 +275,94 @@
     padding: 13px;
   }
 }
+
+.city-search {
+  margin-top: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 25px #18352e09;
+  border-radius: 12px;
+  padding: 18px;
+}
+.city-search > label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.search-row > span {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.search-row input {
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  outline-offset: 0;
+}
+.search-result {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 0.9rem;
+}
+.search-result a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  flex-wrap: wrap;
+}
+.search-result span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+.search-result p {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .search-result span {
+    margin-left: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .city-search {
+    padding: 16px;
+  }
+  .search-row input {
+    width: 100px;
+    font-size: 0.9rem;
+  }
+}
+.search-pending {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+}
+.city-search .search-result > a:not(.catalog-browse) {
+  padding: 6px 0;
+}
+.city-search .catalog-browse {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+.foundation .city-search {
+  max-width: 600px;
+  margin-bottom: 20px;
+}
