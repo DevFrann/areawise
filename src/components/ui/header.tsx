@@ -50,6 +50,9 @@ export function Footer({ locale }: { locale: Locale }) {
         )}
       </p>
       <nav>
+        <Link href={`/${locale}/sources`}>
+          {t(locale, "Sources", "Fuentes")}
+        </Link>
         <a href="https://github.com/DevFrann/areawise">GitHub</a>
       </nav>
     </footer>

@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routePairs = [
     { en: "/en", es: "/es" },
     { en: countriesPath("en"), es: countriesPath("es") },
+    { en: "/en/sources", es: "/es/sources" },
     ...countries
       .filter(({ activeCityCount }) => activeCityCount > 0)
       .map((country) => ({

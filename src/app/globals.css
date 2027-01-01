@@ -366,3 +366,49 @@
   max-width: 600px;
   margin-bottom: 20px;
 }
+
+.source-card {
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  background: white;
+}
+.source-card .eyebrow {
+  font-size: 0.7rem;
+}
+.source-card p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+.source-card small {
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.prose-page {
+  max-width: 850px;
+  margin: auto;
+  padding: 70px 28px 90px;
+}
+.prose-page h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 22px 0 28px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.prose-page h2 {
+  font-size: 1.7rem;
+  margin: 40px 0 18px;
+}
+.prose-page p {
+  line-height: 1.85;
+  color: #4e6267;
+}
+.prose-page .lead {
+  font-size: 1.15rem;
+}
+.prose-page .source-card h2 {
+  font-size: 1.3rem;
+  margin: 15px 0;
+}
