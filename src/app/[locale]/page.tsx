@@ -66,6 +66,9 @@ export default async function Home({ params }: Props) {
             "Estamos preparando un explorador de ciudades con límites oficiales y fuentes documentadas.",
           )}
         </p>
+        <Link href={`/${locale}/methodology`}>
+          {t(locale, "How neighborhoods are assessed", "Cómo se evalúan los barrios")}
+        </Link>
       </div>
       <CitySearch locale={locale} {...destinations} showCityLinks={false} />
       <a href="https://github.com/DevFrann/areawise">

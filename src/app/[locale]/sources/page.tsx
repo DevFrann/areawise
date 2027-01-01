@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/ui/header";
 import { date, isLocale, t } from "@/i18n";
@@ -50,6 +51,9 @@ export default async function SourcesPage({ params }: Props) {
             "La información de transporte de la ciudad y los consejos de viaje para Italia conservan su alcance geográfico original. Cuando faltan datos locales, el riesgo del barrio sigue siendo desconocido.",
           )}
         </p>
+        <Link href={`/${locale}/methodology`}>
+          {t(locale, "How neighborhoods are assessed", "Cómo se evalúan los barrios")}
+        </Link>
         {sources.map((source) => (
           <article className="source-card" key={source.id}>
             <p className="eyebrow">{source.publisher}</p>
